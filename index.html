@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IKEA-Style Planner • Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-block" aria-hidden="true"></div>
+      <span class="brand-text">Planner</span>
+    </div>
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="tasks.html" class="nav-link">Taken</a>
+      <a href="planning.html" class="nav-link">Planning</a>
+    </nav>
+  </header>
+
+  <main class="container home">
+    <section class="hero">
+      <h1 class="hero-title">Jouw taken & planning, <span class="underline">IKEA‑stijl</span></h1>
+      <p class="hero-subtitle">Voeg snel taken toe, sleep ze naar je dagplanning en hou voortgang bij — strak, simpel en super bruikbaar.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tasks.html">Taken beheren</a>
+        <a class="btn btn-secondary" href="planning.html">Weekplanning maken</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Overzichtelijke taken</h2>
+        <p>Naam, geschatte duur, moeilijkheid, binnen/buiten, hulp nodig en materialen. Alles op één plek.</p>
+        <a href="tasks.html" class="btn btn-ghost">Naar Taken</a>
+      </article>
+
+      <article class="card">
+        <h2>Drag & Drop planning</h2>
+        <p>Sleep taken naar dagen in je week. Bevestig per dag om ‘m te vergrendelen.</p>
+        <a href="planning.html" class="btn btn-ghost">Naar Planning</a>
+      </article>
+
+      <article class="card">
+        <h2>Voortgang & metrics</h2>
+        <p>Bekijk afgeronde taken en het percentage van het totaal.</p>
+        <a href="tasks.html" class="btn btn-ghost">Bekijk voortgang</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Gemaakt in IKEA‑geïnspireerde stijl (met Noto Sans). Niet gelieerd aan IKEA.</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Show quick stats on home
+    document.addEventListener('DOMContentLoaded', () => {
+      const stats = getStats();
+      const card = document.querySelector('.cards .card:last-child p');
+      if (card) {
+        card.innerHTML = `Afgerond: <strong>${stats.completed}</strong> van <strong>${stats.total}</strong> — <strong>${stats.percent}%</strong> voltooid.`;
+      }
+    });
+  </script>
+</body>
+</html>

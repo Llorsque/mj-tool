@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IKEA-Style Planner • Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-block" aria-hidden="true"></div>
+      <span class="brand-text">Planner</span>
+    </div>
+    <nav class="top-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="tasks.html" class="nav-link">Taken</a>
+      <a href="planning.html" class="nav-link active">Planning</a>
+    </nav>
+  </header>
+
+  <main class="container planning-container">
+    <div class="page-header">
+      <h1>Weekplanning</h1>
+      <div class="page-actions">
+        <button id="prevWeek" class="btn btn-ghost" aria-label="Vorige week">‹</button>
+        <div id="weekLabel" class="week-label">Week</div>
+        <button id="nextWeek" class="btn btn-ghost" aria-label="Volgende week">›</button>
+      </div>
+    </div>
+
+    <section class="planner">
+      <aside class="backlog">
+        <div class="backlog-header">
+          <h2>Backlog</h2>
+          <input id="backlogSearch" class="input" type="search" placeholder="Zoek taak…" />
+        </div>
+        <div id="backlogList" class="task-tiles" aria-label="Backlog taken" data-dropzone="backlog"></div>
+      </aside>
+
+      <section class="week-grid" id="weekGrid" aria-label="Weekkolommen">
+        <!-- Columns will be rendered by JS -->
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Gemaakt in IKEA‑geïnspireerde stijl (met Noto Sans). Niet gelieerd aan IKEA.</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/planning.js"></script>
+</body>
+</html>

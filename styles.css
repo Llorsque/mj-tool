@@ -1,0 +1,181 @@
+/* IKEA-inspired UI — not affiliated with IKEA
+   Colors from IKEA-like palette with accessible contrasts.
+   Font: Noto Sans (open-source), reminiscent of IKEA typography.
+*/
+:root{
+  --ikea-blue:#0058A3;
+  --ikea-blue-700:#004B8C;
+  --ikea-yellow:#FFDA1A;
+  --bg:#F7F7F7;
+  --card:#FFFFFF;
+  --ink:#0A0A0A;
+  --muted:#6B7280;
+  --border:#E5E7EB;
+  --focus: #111827;
+  --radius: 16px;
+  --shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  letter-spacing:.1px;
+}
+
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.site-header{
+  position:sticky;top:0;z-index:40;
+  display:flex;gap:16px;align-items:center;justify-content:space-between;
+  padding:12px 16px;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.brand-block{width:42px;height:26px;background:var(--ikea-blue);border:4px solid var(--ikea-yellow);box-shadow:var(--shadow);border-radius:4px}
+.brand-text{padding:4px 8px;background:var(--ikea-yellow);border-radius:6px;color:#111;font-weight:900}
+
+.top-nav{display:flex;gap:8px}
+.nav-link{
+  padding:10px 14px;border-radius:10px;text-decoration:none;color:#111;font-weight:600;
+  border:2px solid transparent;
+}
+.nav-link:hover{background:#FFF6BF}
+.nav-link.active{border-color:var(--ikea-blue);background:#EAF2FB}
+
+.site-footer{
+  text-align:center;padding:28px;color:var(--muted);font-size:14px
+}
+
+/* Home */
+.hero{
+  padding:48px 28px;background:linear-gradient(180deg,#FFF 0%,#F9FBFF 100%);
+  border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.hero-title{font-size:44px;line-height:1.05;margin:0 0 12px;font-weight:900}
+.underline{background:var(--ikea-yellow);box-decoration-break:clone;padding:0 .4rem;border-radius:8px}
+.hero-subtitle{font-size:18px;color:#374151;margin:0 0 18px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)
+}
+.card h2{margin:0 0 6px;font-size:20px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;border-radius:14px;border:2px solid transparent;cursor:pointer;
+  font-weight:800;text-decoration:none;transition:transform .06s ease, box-shadow .2s ease, background .2s ease
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ikea-yellow);color:#111}
+.btn-primary:hover{box-shadow:0 6px 14px rgba(255,218,26,.4)}
+.btn-secondary{background:var(--ikea-blue);color:white}
+.btn-secondary:hover{box-shadow:0 6px 14px rgba(0,88,163,.35)}
+.btn-ghost{background:white;border-color:var(--border);color:#111}
+.btn-ghost:hover{background:#FDF8D8}
+
+/* Inputs */
+.input,.select{
+  width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--border);background:white;
+  font:inherit;outline:none
+}
+.input:focus,.select:focus{border-color:var(--ikea-blue);box-shadow:0 0 0 3px rgba(0,88,163,.15)}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field.checkbox{flex-direction:row;align-items:center;gap:10px}
+.segmented{display:grid;grid-template-columns:1fr 1fr;background:#F3F4F6;border:2px solid var(--border);border-radius:12px;overflow:hidden}
+.segmented input{display:none}
+.segmented label{padding:10px 12px;text-align:center;cursor:pointer;font-weight:700}
+.segmented input:checked + label{background:var(--ikea-yellow)}
+
+/* Page header & stats */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;min-width:200px;box-shadow:var(--shadow)}
+.stat-label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.stat-value{font-size:22px;font-weight:900}
+.progress{height:10px;background:#F3F4F6;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--ikea-blue),#4EA3FF)}
+.progress-value{font-weight:800;margin-left:8px}
+
+/* Filters */
+.filters{display:grid;grid-template-columns:1fr repeat(4, minmax(180px, 220px));gap:10px;margin:18px 0}
+
+/* Task list */
+.task-list{display:grid;gap:12px}
+.task-item{
+  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)
+}
+.task-item .title{font-weight:800}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#F3F4F6;border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px}
+.badge.yellow{background:#FFF6BF;border-color:#F6E05E}
+.badge.blue{background:#EAF2FB;border-color:#CDE2FF}
+.actions{display:flex;gap:8px}
+
+/* Modal */
+.modal{border:none;border-radius:16px;max-width:720px;width:96vw;padding:0;box-shadow:var(--shadow)}
+.modal::backdrop{background:rgba(0,0,0,.35)}
+.modal-content{display:flex;flex-direction:column}
+.modal-header{padding:16px 18px;border-bottom:1px solid var(--border);background:#FAFAFA}
+.modal-body{padding:16px 18px;background:white}
+.modal-body.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--border);background:#FAFAFA}
+.required{color:#C2410C;font-weight:900;margin-left:4px}
+
+/* Planner */
+.planning-container .page-actions{display:flex;align-items:center;gap:10px}
+.week-label{font-weight:900;padding:8px 12px;border-radius:10px;border:2px solid var(--border);background:white;min-width:200px;text-align:center}
+.planner{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.backlog{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);height:calc(100vh - 220px);overflow:auto;position:sticky;top:116px}
+.backlog-header{position:sticky;top:0;background:white;padding:12px;border-bottom:1px solid var(--border);z-index:1}
+.task-tiles{padding:12px;display:grid;gap:10px}
+.tile{
+  background:white;border:2px dashed #E5E7EB;border-radius:14px;padding:12px;cursor:grab;
+  display:flex;flex-direction:column;gap:8px
+}
+.tile.dragging{opacity:.6}
+.tile-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tile-title{font-weight:900}
+.tile-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tile .small{color:var(--muted);font-size:12px}
+.tile button{align-self:flex-start}
+
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.day-col{background:var(--card);border:2px solid var(--border);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;height:calc(100vh - 220px);overflow:auto}
+.day-header{position:sticky;top:0;background:linear-gradient(180deg,#FFF,#FAFAFA);padding:10px;border-bottom:1px solid var(--border);z-index:1}
+.day-title{font-weight:900}
+.day-controls{display:flex;gap:6px;margin-top:8px}
+.dropzone{flex:1;padding:12px;display:grid;gap:10px}
+.dropzone[data-empty="true"]::before{
+  content:"Sleep taken hierheen";display:block;color:#9CA3AF;font-weight:700;text-align:center;
+  padding:18px;border:2px dashed #E5E7EB;border-radius:12px
+}
+.day-col.confirmed{border-color:var(--ikea-blue)}
+.day-col.confirmed .day-header{background:#EAF2FB}
+.locked{opacity:.6;pointer-events:none}
+
+.kicker{font-size:12px;font-weight:800;background:var(--ikea-yellow);padding:2px 6px;border-radius:6px}
+.small-btn{padding:6px 8px;border-radius:8px;font-weight:800;border:2px solid var(--border);background:white;cursor:pointer}
+.small-btn:hover{background:#FDF8D8}
+.small-danger{border-color:#FEE2E2}
+.small-danger:hover{background:#FEF2F2}
+
+/* Responsive */
+@media (max-width: 980px){
+  .filters{grid-template-columns:1fr 1fr;gap:8px}
+  .planner{grid-template-columns:1fr}
+  .backlog{position:relative;top:auto;height:auto}
+  .week-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .modal-body.grid{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:1fr}
+}
